@@ -1,0 +1,144 @@
+#include <stdio.h>
+#include <string.h>
+
+int flag = 1, g = 1;
+
+struct info {
+    char name[30];
+};
+
+struct info det[2];
+
+void guess(int ans, char name[30], int level) {
+    int ur_guess, at = 0;
+
+    while (at < 3) {
+        printf("Enter the answer:\n");
+
+        if (scanf("%d", &ur_guess) != 1) {
+            printf("Invalid input! Please enter a valid number.\n");
+            while (getchar() != '\n');   
+            continue;
+        }
+
+        if (ur_guess == ans) {
+            printf("Congrats %s, your answer is correct at attempt %d\n",
+                   name, at + 1);
+            g++;
+            break;
+        } else {
+            at++;
+            printf("Wrong, try again!\n");
+        }
+    }
+
+    if (at >= 3) {
+        printf("Better luck next time!\n");
+    }
+
+    if (g <= 3) {
+        printf("Do you want to continue to next level? (1 = yes, 0 = no): ");
+        scanf("%d", &flag);
+    }
+}
+
+void single_player() {
+    char name[30];
+    int level = 1;
+
+    printf("Enter your name:\n");
+    scanf("%s", name);
+
+    printf("\nYou have 3 attempts and 3 levels:\n");
+    printf("1) Easy\n2) Moderate\n3) Advanced\n");
+
+    while (level < 4 && flag == 1 && level == g) {
+        switch (level) {
+            case 1:
+                printf("\nLEVEL ONE:\n");
+                printf("Guess the number obtained when the cube of 3 is squared:\n");
+                guess(729, name, level);
+                break;
+
+            case 2:
+                printf("\nLEVEL TWO:\n");
+                printf("Guess the maximum two-digit prime number when 127 is subtracted by multiples of 10:\n");
+                guess(97, name, level);
+                break;
+
+            case 3:
+                printf("\nLEVEL THREE:\n");
+                printf("Bheem is 18 now. Find the missing number using the formula:\n");
+                printf("age = (number from 1-9) * 350 + 1774 - guess\n");
+                guess(2006, name, level);
+                break;
+        }
+        level++;
+    }
+}
+
+void guess2(int r1, int r2, int n, int no_attempts) {
+    int att = 0, guess;
+
+    if (n >= r1 && n <= r2) {
+        while (att < no_attempts) {
+            printf("%s, enter your guess (between %d and %d):\n",
+                   det[1].name, r1, r2);
+            scanf("%d", &guess);
+
+            if (guess == n) {
+                printf("Congratulations %s, correct guess at attempt %d\n",
+                       det[1].name, att + 1);
+                return;
+            } else if (guess < n) {
+                printf("A bit low\n");
+            } else {
+                printf("A bit high\n");
+            }
+            att++;
+        }
+        printf("Better luck next time ^-^\n");
+    } else {
+        printf("%s, the number entered is out of range!\n", det[0].name);
+    }
+}
+
+void two_player() {
+    int no_attempts, n, r1, r2;
+
+    for (int i = 0; i < 2; i++) {
+        printf("Enter person %d name:\n", i + 1);
+        scanf("%s", det[i].name);
+    }
+
+    printf("%s, enter number of attempts:\n", det[0].name);
+    scanf("%d", &no_attempts);
+
+    printf("Enter range 1:\n");
+    scanf("%d", &r1);
+    printf("Enter range 2:\n");
+    scanf("%d", &r2);
+
+    printf("%s, enter the number you thought of:\n", det[0].name);
+    scanf("%d", &n);
+
+    guess2(r1, r2, n, no_attempts);
+}
+int main() {
+    int players;
+
+    printf("WELCOME TO NUMBER GUESSING GAME ^-^\n");
+    printf("Enter number of players (1 or 2):\n");
+    scanf("%d", &players);
+
+    if (players == 1) {
+        single_player();
+    } else if (players == 2) {
+        two_player();
+    } else {
+        printf("Invalid choice!\n");
+    }
+
+    printf("\nHOPE YOU ENJOYED THE GAME. THANK YOU ^-^\n");
+    return 0;
+}
